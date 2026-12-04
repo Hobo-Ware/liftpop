@@ -2,8 +2,8 @@ import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
-import { createMiddleware } from 'hono/factory';
 import type { AppEnv } from './env.ts';
+import { requireUser } from './requireUser.ts';
 import { backup, passkey, session, user } from './schema.ts';
 
 export const MAX_BODY_BYTES = 1_500_000;
@@ -17,13 +17,6 @@ export function isEnvelope(value: unknown): value is { encrypted: boolean } {
 	if (e.encrypted === true) return isText(e.iv);
 	return e.encrypted === false;
 }
-
-const requireUser = createMiddleware<AppEnv>(async (c, next) => {
-	const user = c.var.user;
-	if (!user) return c.json({ error: 'unauthorized' }, 401);
-	c.set('userId', user.id);
-	await next();
-});
 
 export const backupRoutes = new Hono<AppEnv>();
 

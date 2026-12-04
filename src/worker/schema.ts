@@ -16,6 +16,10 @@ export const user = sqliteTable('user', {
 	email: text('email').notNull().unique(),
 	emailVerified: integer('email_verified', { mode: 'boolean' }).notNull().default(false),
 	image: text('image'),
+	recoveryOptIn: integer('recovery_opt_in', { mode: 'boolean' }).notNull().default(false),
+	recoveryOptInChangedAt: integer('recovery_opt_in_changed_at', { mode: 'timestamp_ms' }),
+	newsOptIn: integer('news_opt_in', { mode: 'boolean' }).notNull().default(false),
+	newsOptInChangedAt: integer('news_opt_in_changed_at', { mode: 'timestamp_ms' }),
 	...timestamps
 });
 

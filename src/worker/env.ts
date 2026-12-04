@@ -6,6 +6,12 @@ export interface Bindings {
 	AUTH_URL: string;
 	BETTER_AUTH_SECRET: string;
 	SIGNUP_LIMIT: RateLimit;
+	EMAIL?: Pick<SendEmail, 'send'>;
+	EMAIL_FROM?: string;
+	GOOGLE_CLIENT_ID?: string;
+	GOOGLE_CLIENT_SECRET?: string;
+	APPLE_CLIENT_ID?: string;
+	APPLE_CLIENT_SECRET?: string;
 }
 
 type AuthSession = Auth['$Infer']['Session'];
